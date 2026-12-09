@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 打工超能力测验</title>
+<meta name="description" content="10 道题，测出你在 AI 时代最强的打工超能力，再看 AI 怎么帮你把它放大。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 时代，你的打工超能力是什么？">
+<meta property="og:description" content="10 道题，2 分钟。测出你的强项，再看 AI 怎么帮你放大它。">
+<meta property="og:url" content="https://xskywongx.github.io/ai-quiz/">
+<meta property="og:image" content="https://xskywongx.github.io/ai-quiz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful quiz people forward to friends in a WhatsApp group
+   IDEA a pack of collectible character cards; your result is the card you pull
+   PICTURE six superpower cards with drawn emblems; the result card drawn large
+   COLOUR fixed palette: sun yellow ground, black outlines, white cards, one colour per type
+   TYPE ZCOOL KuaiLe display + Noto Sans SC text
+   LAYOUT one centred column up to 600px; start: title, card pack, button; same order on phone */
+:root{color-scheme:light;--bg:#ffd23f;--ink:#1b1b1f;--card:#fff;--soft:#fff7d6;--muted:#47402a;--rule:#e2d8b4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:600px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+.disp{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
+.brand{font-size:15px;font-weight:700;margin:0 0 14px}
+h1{font-size:clamp(34px,8.4vw,50px);line-height:1.1;margin:6px 0 12px;text-wrap:balance}
+.lede{font-size:17px;margin:0 0 18px;color:var(--muted)}
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin:4px 0 26px}
+.mini{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:7px 7px 8px;text-align:center;transform:rotate(var(--r))}
+.mini .top{background:var(--t);border:2px solid var(--ink);border-radius:9px;display:grid;place-items:center;padding:6px 0}
+.mini svg{width:72%;height:auto;display:block}
+.mini b{display:block;font-size:18px;margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:3px solid var(--ink);border-radius:14px;font:700 18px/1 "Noto Sans SC",system-ui,sans-serif;text-decoration:none;cursor:pointer;color:#fff;background:var(--ink)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.wa{background:#1faa59;color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px)}
+.btn:focus-visible,.opt:focus-visible,.back:focus-visible,.copy:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+.go{width:100%;font-size:20px;min-height:58px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{min-height:44px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font:700 15px/1 inherit;color:var(--ink);cursor:pointer;white-space:nowrap}
+.prog{flex:1;height:16px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.count{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qcard{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px 20px}
+.qn{font-size:14px;color:var(--muted);margin:0 0 6px;font-weight:700}
+.qt{font-size:clamp(21px,5.4vw,26px);line-height:1.38;font-weight:900;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--soft);font:500 17px/1.45 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover{background:#ffeea0}
+.opt.on{background:var(--ink);color:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.anim{animation:rise .3s ease-out}
+.res{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.head{background:var(--t);border-bottom:3px solid var(--ink);padding:18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}
+.head .em{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;transform:rotate(-4deg)}
+.head .em svg{display:block;width:100%;height:auto}
+.kick{margin:0;font-size:15px;font-weight:700}
+.head h2{font-size:clamp(38px,10vw,54px);line-height:1.05;margin:2px 0 6px}
+.tag{margin:0;font-weight:700;font-size:17px;line-height:1.45}
+.sec{padding:16px 18px;border-top:2px dashed var(--rule)}
+.head+.sec{border-top:0}
+.sec h3{font-size:17px;margin:0 0 6px;font-weight:900}
+.sec p{margin:0}
+.sec ol{margin:0;padding-left:1.4em}
+.sec li{margin:5px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair .sec+.sec{border-left:2px dashed var(--rule)}
+.prompt{background:var(--soft);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 10px}
+.copy{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:12px;background:#fff;font:700 15px/1 inherit;color:var(--ink);cursor:pointer}
+.rows{display:grid;gap:9px;margin-top:8px}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.row span{white-space:nowrap;font-weight:700}
+.track{height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.track i{display:block;height:100%}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.second{margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.actions .btn{flex:1 1 180px}
+.toast{min-height:1.6em;font-size:15px;font-weight:700;margin:10px 0 0}
+.cta{margin-top:18px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px}
+.cta h3{margin:0 0 4px;font-size:18px}
+.cta p{margin:0}
+.want{margin-top:12px;background:#ff6b4a;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.want:disabled{background:#fff;cursor:default}
+.manual{width:100%;min-height:110px;margin-top:8px;font:16px/1.5 inherit;border:2px solid var(--ink);border-radius:10px;padding:10px}
+[hidden]{display:none!important}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.pair .sec+.sec{border-left:0;border-top:2px dashed var(--rule)}.head{grid-template-columns:92px minmax(0,1fr);gap:12px;padding:16px}.mini b{font-size:16px}}
+@media(min-width:900px){.wrap{padding-top:40px}.pack{grid-template-columns:repeat(6,minmax(0,1fr))}.pack-wide{max-width:none}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="s-start">
+  <p class="brand">10 道题，大约 2 分钟</p>
+  <h1 class="disp">AI 时代，你的打工超能力是什么？</h1>
+  <p class="lede">每个人都有一项别人抢不走的强项。测出你的那一项，再看 AI 怎么帮你把它放大。</p>
+  <div class="pack" id="pack"></div>
+  <button class="btn go" id="startBtn" type="button">开始测</button>
+  <p class="note">娱乐测验，不是心理测评或职业诊断。题目和类型都是原创的。</p>
+</section>
+
+<section id="s-q" hidden>
+  <p class="brand">AI 打工超能力测验</p>
+  <div class="bar">
+    <button class="back" id="backBtn" type="button">上一题</button>
+    <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="qcard" id="qcard">
+    <p class="qn" id="qn"></p>
+    <h2 class="qt" id="qt"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<section id="s-res" hidden>
+  <p class="brand">AI 打工超能力测验</p>
+  <article class="res" id="res"></article>
+  <div class="actions">
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">发到 WhatsApp</a>
+    <button class="btn alt" id="copyShare" type="button">复制分享文字</button>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <textarea class="manual" id="manual" hidden aria-label="分享文字"></textarea>
+  <div class="cta">
+    <h3>想学怎么用 AI 放大你的强项？</h3>
+    <p id="wantText">点一下，让我们知道有人想学。我们会根据想学的人数决定要不要开课。</p>
+    <button class="btn want" id="wantBtn" type="button">我想学</button>
+  </div>
+  <div class="actions">
+    <button class="btn alt" id="redo" type="button">重新测一次</button>
+  </div>
+  <p class="note">娱乐测验，不是心理测评或职业诊断。我们只记录匿名的打开、答题和结果次数，不收集姓名、电话或位置。</p>
+</section>
+
+</main>
+<script>
+{
+const SITE_URL = 'https://xskywongx.github.io/ai-quiz/';
+const SHARE_URL = SITE_URL + '?s=share';
+const ENDPOINT = '';
+const rid = () => Math.random().toString(36).slice(2, 10);
+const VID = (() => { try { let v = localStorage.getItem('aiq.vid'); if (!v) { v = rid(); localStorage.setItem('aiq.vid', v); } return v; } catch (e) { return rid(); } })();
+const SID = rid();
+let halfSent = false;
+const SRC = ((new URLSearchParams(location.search).get('s') || '').match(/[\w一-鿿-]{1,30}/) || [''])[0];
+const DEV = window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'phone' : 'computer';
+const track = (t, v) => {
+  if (!ENDPOINT) return;
+  const body = JSON.stringify({t, v: v || '', s: SRC, vid: VID, sid: SID, d: DEV});
+  try { fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body}).catch(() => {}); } catch (e) {}
+};
+const S = '#1b1b1f';
+const G = (c, inner) => `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="${S}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+const ICON = {
+  I: c => G(c, `<path d="M60 7v8M23 21l6 6M97 21l-6 6M10 53h8M110 53h-8" fill="none"/><path d="M60 24c-17 0-29 12-29 28 0 10 5 17 11 23 3 3 4 6 4 10h28c0-4 1-7 4-10 6-6 11-13 11-23 0-16-12-28-29-28z" fill="${c}"/><path d="M45 50c1-8 6-13 13-14" stroke="#fff" fill="none"/><rect x="45" y="85" width="30" height="9" rx="3" fill="#fff"/><rect x="48" y="94" width="24" height="10" rx="4" fill="#fff"/>`),
+  A: c => G(c, `<rect x="22" y="70" width="20" height="32" rx="3" fill="${c}"/><rect x="50" y="56" width="20" height="46" rx="3" fill="${c}"/><rect x="78" y="42" width="20" height="60" rx="3" fill="${c}"/><path d="M12 102h96" fill="none"/><path d="M16 54l28-20 16 8 38-28M84 14h14v14" fill="none"/>`),
+  C: c => G(c, `<path d="M24 16h44a14 14 0 0 1 14 14v14a14 14 0 0 1-14 14H44l-14 12V58h-6a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14z" fill="${c}"/><path d="M58 54h38a14 14 0 0 1 14 14v12a14 14 0 0 1-14 14h-2v12L80 94H58a14 14 0 0 1-14-14V68a14 14 0 0 1 14-14z" fill="#fff"/><path d="M60 72h32M60 82h20" fill="none"/><circle cx="32" cy="37" r="3" fill="#fff"/><circle cx="46" cy="37" r="3" fill="#fff"/><circle cx="60" cy="37" r="3" fill="#fff"/>`),
+  O: c => G(c, `<rect x="24" y="16" width="72" height="92" rx="10" fill="${c}"/><rect x="33" y="30" width="54" height="68" rx="4" fill="#fff"/><rect x="45" y="9" width="30" height="16" rx="5" fill="#ffd23f"/><path d="M40 47l5 5 9-10M40 67l5 5 9-10M62 48h18M62 68h18M62 88h18" fill="none"/><rect x="40" y="82" width="12" height="12" rx="2" fill="none"/>`),
+  Q: c => G(c, `<path d="M78 78l26 26" stroke-width="15" fill="none"/><circle cx="50" cy="50" r="36" fill="${c}"/><circle cx="50" cy="50" r="24" fill="#fff"/><path d="M43 52l-8-4M43 59h-9M44 66l-7 5M57 52l8-4M57 59h9M56 66l7 5M47 39l-4-6M53 39l4-6" stroke-width="3" fill="none"/><ellipse cx="50" cy="58" rx="8" ry="10" fill="${S}" stroke-width="2"/><circle cx="50" cy="44" r="5" fill="${S}" stroke-width="2"/>`),
+  E: c => G(c, `<path d="M8 102c16 4 28-2 36-14" fill="none" stroke-dasharray="1 11"/><path d="M12 56L108 14 54 70z" fill="${c}"/><path d="M54 70l54-56-34 92z" fill="#fff"/><path d="M54 70l6 24 10-12z" fill="${S}"/>`)
+};
+const T = {
+  I: {n:'点子王', c:'#ff6b4a', t:'#ffc9bb', line:'你脑子里永远有下一个点子。',
+      why:'AI 一秒能生成一百个答案，但判断哪个有意思、值得做，还得靠人。',
+      good:'想角度、讲故事，把普通的东西说得有趣。', watch:'点子多，做完的少。先挑一个做到底。',
+      ai:['让 AI 把你的一个点子展开成 10 个版本，你负责挑最好的那个。','用 AI 出图、配音、剪视频，一个人做出以前要一个团队才做得完的内容。','让 AI 帮你排进度、定截止日，逼自己把点子做完。'],
+      try:'我想到一个点子：（写下你的点子）。帮我写出 5 个不同角度的版本，每个用一句话说明适合给谁看。'},
+  A: {n:'拆解师', c:'#2f6bff', t:'#c2d3ff', line:'你看到的是数字背后的原因。',
+      why:'AI 给的分析常常听起来很对、其实不对。会追问“为什么”的人最不容易被骗。',
+      good:'逻辑清楚、会算账，能从一堆数据里找出规律。', watch:'想得太全才动手，容易错过时机。',
+      ai:['把表格交给 AI，让它先找出异常和趋势，你来判断哪个是真的。','用 AI 写 Excel 公式和小脚本，几小时的活十分钟做完。','让 AI 把你的分析改写成老板一页就看懂的报告。'],
+      try:'这是我的数据：（贴上表格或数字）。找出最不正常的 3 个地方，并说明每个可能的原因。'},
+  C: {n:'连接者', c:'#e8437a', t:'#ffc6d8', line:'你让人愿意跟你合作。',
+      why:'网上的内容越来越多是 AI 写的，人和人之间的信任反而更值钱。',
+      good:'会沟通、会说服，记得每个人需要什么。', watch:'太照顾别人，常常忘了自己的事。',
+      ai:['让 AI 帮你写不同语气的 WhatsApp 回复和跟进信息，一次准备好几种。','中文、英文、马来文一键互译，你能聊的客户一下子变多。','见客户之前，让 AI 帮你列出要问的问题和对方可能的顾虑。'],
+      try:'我要跟一位（客户 / 老板）谈（要谈的事）。帮我写 3 种开场白：直接型、温和型、带点幽默型。'},
+  O: {n:'稳定器', c:'#12a17d', t:'#b6ead9', line:'交给你的事，一定会落地。',
+      why:'AI 工具越多越乱，越需要有人把它们串成一套稳定、不出事的流程。',
+      good:'会计划、会排流程，能把一团乱的事情理顺。', watch:'计划被临时打乱时，容易焦虑。',
+      ai:['把会议录音交给 AI，自动出纪要和待办清单。','让 AI 把你的做事方法写成 SOP，新人照着就会做。','把每周重复的报表和提醒交给自动化，你只管检查结果。'],
+      try:'我每周都要做（写下一件重复的工作）。帮我把它拆成步骤，标出哪些步骤可以交给 AI 或自动化。'},
+  Q: {n:'找茬侠', c:'#7b4bd6', t:'#dccdff', line:'别人看不到的错，你一眼就看到。',
+      why:'AI 写东西很快，但会一本正经地出错。会挑错的人，现在最缺。',
+      good:'细心、较真，守得住质量的最后一道门。', watch:'对自己和别人都太严格，容易把自己累坏。',
+      ai:['让 AI 先写初稿，你负责检查，产出一下子翻几倍。','让 AI 先列出“这份东西最可能出错的 10 个地方”，当成你的检查清单。','练会检查 AI 的答案：来源、数字、逻辑。这本身就是一门新手艺。'],
+      try:'这是一份（文件 / 文案 / 报价）。请你当一个很严格的审稿人，列出所有可能的错误、漏洞和说不通的地方。'},
+  E: {n:'探路人', c:'#19a7ce', t:'#bfe9f5', line:'新东西一出来，你已经在试了。',
+      why:'AI 工具每个月都在变。最先摸清楚的人，会变成身边人的老师。',
+      good:'好奇、学得快，敢试新做法。', watch:'试得多，深入得少。',
+      ai:['新工具照样去试，但每个月挑一个，练到能教别人为止。','把你试过的工具和心得整理成分享，你会变成身边人的“AI 顾问”。','让 AI 当你的私人老师，七天学会一个新技能。'],
+      try:'我想在 7 天内学会（想学的技能）。帮我排一个每天 30 分钟的学习计划，每天都要做出一个看得见的小成果。'}
+};
+const ORDER = ['I','A','C','O','Q','E'];
+const Q = [
+  {q:'星期一早上，老板在 WhatsApp 群里丢来一句：“这个月业绩要想办法。”你第一个反应是？', o:[['脑子里马上冒出三个新点子','I'],['先打开报表，看看问题出在哪','A'],['私下问问同事和客户怎么看','C'],['先把这个月要做的事排成清单','O']]},
+  {q:'同事交来一份报告请你看看，你最先注意到的是？', o:[['有个数字前后对不上','Q'],['写得太闷，没人会想看完','I'],['结论讲不清楚，数据撑不住','A'],['这种报告其实可以用新工具更快做出来','E']]},
+  {q:'公司说要试一个新的 AI 工具，你会？', o:[['先问清楚它会不会出错、资料安不安全','Q'],['第一个去注册，周末就玩透了','E'],['拉几个同事一起试，顺便教不会的人','C'],['想想它能放进哪个流程、省掉哪一步','O']]},
+  {q:'朋友说想在 Shopee 开个小店，你会忍不住帮他？', o:[['算成本、算利润，看对手卖多少钱','A'],['想店名、想卖点、想怎么拍照','I'],['列出开店步骤和每周要做的事','O'],['介绍认识的供应商和做过的朋友给他','C']]},
+  {q:'在 mamak 吃宵夜，大家在聊一则新闻，你通常是？', o:[['讲得最起劲，还会举例子','C'],['默默去查原始来源，看是不是假新闻','Q'],['想到一个更好笑的说法','I'],['在想这件事背后真正的原因','A']]},
+  {q:'项目快到截止日期了，还差一大截，你会？', o:[['把剩下的事拆小、分好，盯着做完','O'],['先跟老板或客户沟通，争取时间或缩小范围','C'],['找找有没有工具或捷径，一下省掉一半','E'],['先检查做好的部分，确保交出去不出错','Q']]},
+  {q:'下面哪一种，你最受不了？', o:[['一成不变，没有新东西可以学','E'],['明明有错，大家都假装没看到','Q'],['一个人闷着做，没有人可以聊','C'],['事情没有计划，临时一直改','O']]},
+  {q:'别人最常找你帮什么忙？', o:[['想文案、取名字、出主意','I'],['推荐新 App、新工具、新做法','E'],['看合同、对账单、帮忙检查','Q'],['Excel 公式、算数、比较哪个划算','A']]},
+  {q:'如果公司说你的岗位明年会被 AI 取代，你第一件事是？', o:[['列出手上哪些事 AI 做不了','A'],['马上去学 AI，看看能不能反过来用它','E'],['整理好自己的作品和成绩，准备下一步','O'],['联系以前的同事和朋友，问问有什么机会','C']]},
+  {q:'你最有成就感的时刻是？', o:[['一团乱的事情被我理顺了','O'],['揪出一个大家都没发现的问题','Q'],['一堆数据里，我看出别人没看到的规律','A'],['自己想的点子真的被用上了','I']]}
+];
+const KEY = 'aiSuperpower.v1';
+const $ = id => document.getElementById(id);
+let state = {screen:'start', i:0, ans:[]};
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+
+const score = ans => {
+  const raw = {}, max = {};
+  ORDER.forEach(k => { raw[k] = 0; max[k] = 0; });
+  Q.forEach((q, qi) => {
+    q.o.forEach(o => { max[o[1]]++; });
+    const a = ans[qi];
+    if (a != null && q.o[a]) raw[q.o[a][1]]++;
+  });
+  const pct = {};
+  ORDER.forEach(k => { pct[k] = Math.round(raw[k] / max[k] * 100); });
+  const rank = ORDER.slice().sort((x, y) => pct[y] - pct[x] || raw[y] - raw[x] || ORDER.indexOf(x) - ORDER.indexOf(y));
+  return {pct, rank};
+};
+
+const show = name => {
+  ['start','q','res'].forEach(s => { $('s-' + s).hidden = s !== name; });
+  state.screen = name;
+  window.scrollTo(0, 0);
+};
+
+$('pack').innerHTML = ORDER.map((k, n) => `<div class="mini" style="--t:${T[k].t};--r:${[-4,3,-2,4,-3,2][n]}deg"><div class="top">${ICON[k](T[k].c)}</div><b class="disp">${T[k].n}</b></div>`).join('');
+
+const renderQ = () => {
+  const i = state.i, q = Q[i];
+  $('qn').textContent = `第 ${i + 1} 题`;
+  $('qt').textContent = q.q;
+  $('count').textContent = `${i + 1}/${Q.length}`;
+  $('progFill').style.width = `${(i / Q.length) * 100}%`;
+  $('opts').innerHTML = q.o.map((o, n) => `<button class="opt${state.ans[i] === n ? ' on' : ''}" type="button" data-n="${n}">${o[0]}</button>`).join('');
+  const card = $('qcard');
+  card.classList.remove('anim'); void card.offsetWidth; card.classList.add('anim');
+};
+
+const shareText = k => {
+  const t = T[k];
+  const tail = SHARE_URL ? `\n你也来测测：${SHARE_URL}` : '\n你也来测测你的 AI 打工超能力。';
+  return `我测出来的 AI 打工超能力是「${t.n}」：${t.line}${tail}`;
+};
+
+const renderRes = () => {
+  const {pct, rank} = score(state.ans);
+  const k = rank[0], t = T[k], k2 = rank[1];
+  $('res').style.setProperty('--t', t.t);
+  $('res').innerHTML = `
+    <div class="head"><div class="em">${ICON[k](t.c)}</div>
+      <div><p class="kick">你的超能力是</p><h2 class="disp">${t.n}</h2><p class="tag">${t.line}</p></div></div>
+    <div class="sec"><h3>为什么它在 AI 时代更值钱</h3><p>${t.why}</p></div>
+    <div class="pair"><div class="sec"><h3>你的强项</h3><p>${t.good}</p></div><div class="sec"><h3>要小心</h3><p>${t.watch}</p></div></div>
+    <div class="sec"><h3>AI 怎么放大你</h3><ol>${t.ai.map(x => `<li>${x}</li>`).join('')}</ol></div>
+    <div class="sec"><h3>今天就能试的一句话</h3><p>复制下面这句，贴进 ChatGPT、Gemini 或任何 AI，把括号里的内容换成你自己的。</p>
+      <p class="prompt" id="prompt">${t.try}</p><button class="copy" id="copyPrompt" type="button">复制这句</button></div>
+    <div class="sec"><h3>你的六项分数</h3>
+      <div class="rows">${rank.map(r => `<div class="row"><span>${T[r].n}</span><div class="track"><i style="width:${Math.max(pct[r], 3)}%;background:${T[r].c}"></i></div><b class="v">${pct[r]}%</b></div>`).join('')}</div>
+      <p class="second">第二强项是「${T[k2].n}」。${T[k2].line}两项一起用，效果更好。</p></div>`;
+  $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText(k));
+  $('toast').textContent = '';
+  $('manual').hidden = true;
+  $('copyPrompt').addEventListener('click', () => { track('copyprompt', t.n); copy(t.try, '已复制，贴进 AI 试试看'); });
+};
+
+const copy = (text, ok) => {
+  const fail = () => { const m = $('manual'); m.value = text; m.hidden = false; m.focus(); m.select(); $('toast').textContent = '没法自动复制，请长按下面的文字手动复制。'; };
+  try {
+    navigator.clipboard.writeText(text).then(() => { $('toast').textContent = ok; }, fail);
+  } catch (e) { fail(); }
+};
+
+const go = screen => {
+  if (screen === 'q') { show('q'); renderQ(); }
+  else if (screen === 'res') { show('res'); renderRes(); }
+  else show('start');
+  save();
+};
+
+$('startBtn').addEventListener('click', () => { track('start'); state.i = 0; state.ans = []; go('q'); });
+$('backBtn').addEventListener('click', () => { if (state.i > 0) { state.i--; go('q'); } else go('start'); });
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (!b) return;
+  const n = +b.dataset.n;
+  state.ans[state.i] = n;
+  [...$('opts').children].forEach(x => x.classList.toggle('on', x === b));
+  save();
+  if (state.i === 4 && !halfSent) { halfSent = true; track('half'); }
+  setTimeout(() => {
+    if (state.i < Q.length - 1) { state.i++; go('q'); }
+    else { track('finish', T[score(state.ans).rank[0]].n); go('res'); }
+  }, 220);
+});
+const topName = () => T[score(state.ans).rank[0]].n;
+$('waBtn').addEventListener('click', () => track('wa', topName()));
+$('copyShare').addEventListener('click', () => { track('copyshare', topName()); copy(shareText(score(state.ans).rank[0]), '已复制，可以贴到 WhatsApp、小红书或 Facebook'); });
+$('wantBtn').addEventListener('click', () => {
+  track('want', topName());
+  $('wantBtn').disabled = true;
+  $('wantBtn').textContent = '收到，谢谢';
+  $('wantText').textContent = '已经记下了。开课的话，会通过分享这个测验给你的人通知你。';
+});
+$('redo').addEventListener('click', () => { track('redo'); state.i = 0; state.ans = []; go('start'); });
+track('open');
+
+const start = d => {
+  const s = (d && d.screen) ? d : load();
+  if (s && Array.isArray(s.ans)) {
+    state = {screen: s.screen || 'start', i: Math.min(Math.max(s.i || 0, 0), Q.length - 1), ans: s.ans.slice(0, Q.length)};
+    const done = state.ans.filter(a => a != null).length === Q.length;
+    if (state.screen === 'res' && !done) state.screen = 'q';
+  }
+  go(state.screen);
+};
+window.claude?.hot?.snapshot?.(() => state);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
