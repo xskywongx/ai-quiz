@@ -148,7 +148,7 @@ h1{font-size:clamp(34px,8.4vw,50px);line-height:1.1;margin:6px 0 12px;text-wrap:
 {
 const SITE_URL = 'https://xskywongx.github.io/ai-quiz/';
 const SHARE_URL = SITE_URL + '?s=share';
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzhP8Q1IsuPlAsvBe0fcyIGUZQpMP5qUoE3uQ-k1e3FAAHcOxweEDoBufQw2aQ8g5M8fA/exec';
 const rid = () => Math.random().toString(36).slice(2, 10);
 const VID = (() => { try { let v = localStorage.getItem('aiq.vid'); if (!v) { v = rid(); localStorage.setItem('aiq.vid', v); } return v; } catch (e) { return rid(); } })();
 const SID = rid();
